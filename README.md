@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Settings
+
+Simulation settings are stored in [`data/settings.json`](data/settings.json). They are typed in [`src/lib/settings/types.ts`](src/lib/settings/types.ts) and validated with a Zod schema in [`src/lib/settings/schema.ts`](src/lib/settings/schema.ts) via the server-side loader in [`src/lib/settings/loadSettings.ts`](src/lib/settings/loadSettings.ts). The validated settings can be fetched through the `/api/settings` endpoint.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
