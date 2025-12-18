@@ -1,65 +1,174 @@
-import Image from "next/image";
+"use client";
 
+import { useState } from "react";
 export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+ const [marketSize, setMarketSize] = useState<number>(100);
+ return (
+    <main style={{ minHeight: "100vh", background: "#0b0f1a", color: "#e6e8ef" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }}>
+        {/* Header */}
+        <header style={{ marginBottom: 24 }}>
+         <section
+  style={{
+    marginTop: 32,
+    padding: 16,
+    borderRadius: 12,
+    background: "rgba(255,255,255,0.04)",
+    maxWidth: 360,
+  }}
+>
+  <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 6 }}>
+    Market size
+  </div>
+
+  <input
+    type="number"
+    value={marketSize}
+    onChange={(e) => setMarketSize(Number(e.target.value))}
+    style={{
+      width: "100%",
+      padding: "8px 10px",
+      borderRadius: 6,
+      border: "1px solid rgba(255,255,255,0.15)",
+      background: "#0b0f1a",
+      color: "#e6e8ef",
+      fontSize: 14,
+    }}
+  />
+
+  <div style={{ marginTop: 8, fontSize: 12, opacity: 0.7 }}>
+    Current value: <strong>{marketSize}</strong>
+  </div>
+</section>
+ <div style={{ fontSize: 12, letterSpacing: 1.2, opacity: 0.7 }}>
+            STRATEGY SIMULATOR
+          </div>
+          <h1 style={{ margin: "8px 0 0", fontSize: 32, lineHeight: 1.2 }}>
+            Decon Strategy Simulator
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p style={{ margin: "10px 0 0", opacity: 0.8, maxWidth: 700 }}>
+            A lightweight sandbox for testing strategy inputs and seeing outcomes.
+            (Design scaffold — no logic yet.)
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </header>
+
+        {/* Main layout */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "360px 1fr",
+            gap: 16,
+          }}
+        >
+          {/* Left: Settings */}
+          <section
+            style={{
+              border: "1px solid rgba(255,255,255,0.08)",
+              borderRadius: 14,
+              background: "rgba(255,255,255,0.03)",
+              padding: 16,
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+              <h2 style={{ margin: 0, fontSize: 16 }}>Settings</h2>
+              <span style={{ fontSize: 12, opacity: 0.7 }}>(coming next)</span>
+            </div>
+
+            <div style={{ marginTop: 14, display: "grid", gap: 12 }}>
+              <Card title="Market" subtitle="Size, growth, pricing assumptions" />
+              <Card title="Costs" subtitle="COGS, overhead, distribution" />
+              <Card title="Channels" subtitle="Direct, partners, key accounts" />
+              <Card title="Constraints" subtitle="Capacity, lead times, risk" />
+            </div>
+          </section>
+
+          {/* Right: Output */}
+          <section
+            style={{
+              border: "1px solid rgba(255,255,255,0.08)",
+              borderRadius: 14,
+              background: "rgba(255,255,255,0.03)",
+              padding: 16,
+              minHeight: 420,
+            }}
           >
-            Documentation
-          </a>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+              <h2 style={{ margin: 0, fontSize: 16 }}>Simulation output</h2>
+              <span style={{ fontSize: 12, opacity: 0.7 }}>(placeholder)</span>
+            </div>
+
+            <div
+              style={{
+                marginTop: 14,
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 12,
+              }}
+            >
+              <Metric label="Revenue" value="—" />
+              <Metric label="Gross margin" value="—" />
+              <Metric label="Units" value="—" />
+            </div>
+
+            <div
+              style={{
+                marginTop: 12,
+                borderRadius: 12,
+                border: "1px dashed rgba(255,255,255,0.18)",
+                padding: 16,
+                height: 280,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: 0.75,
+              }}
+            >
+              Chart / timeline area
+            </div>
+
+            <div style={{ marginTop: 12, opacity: 0.7, fontSize: 12 }}>
+              Next: we’ll replace the placeholders with real settings + computed results.
+            </div>
+          </section>
         </div>
-      </main>
+
+        {/* Footer */}
+        <footer style={{ marginTop: 18, fontSize: 12, opacity: 0.6 }}>
+          Local dev scaffold · Next step: settings form + a first tiny calculation
+        </footer>
+      </div>
+    </main>
+  );
+}
+
+function Card({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div
+      style={{
+        border: "1px solid rgba(255,255,255,0.08)",
+        borderRadius: 12,
+        background: "rgba(0,0,0,0.15)",
+        padding: 12,
+      }}
+    >
+      <div style={{ fontSize: 14, fontWeight: 600 }}>{title}</div>
+      <div style={{ marginTop: 6, fontSize: 12, opacity: 0.75 }}>{subtitle}</div>
+    </div>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div
+      style={{
+        border: "1px solid rgba(255,255,255,0.08)",
+        borderRadius: 12,
+        background: "rgba(0,0,0,0.15)",
+        padding: 12,
+      }}
+    >
+      <div style={{ fontSize: 12, opacity: 0.75 }}>{label}</div>
+      <div style={{ marginTop: 6, fontSize: 18, fontWeight: 700 }}>{value}</div>
     </div>
   );
 }
