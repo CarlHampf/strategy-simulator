@@ -1,80 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+
 export default function Home() {
- const [marketSize, setMarketSize] = useState<number>(100);
- return (
-    <main style={{ minHeight: "100vh", background: "#0b0f1a", color: "#e6e8ef" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }}>
+  const [marketSize, setMarketSize] = useState<number>(100);
+
+  return (
+    <main className="min-h-screen bg-[#0b0f1a] text-[#e6e8ef]">
+      <div className="mx-auto max-w-[1100px] px-5 py-8">
         {/* Header */}
-        <header style={{ marginBottom: 24 }}>
-         <section
-  style={{
-    marginTop: 32,
-    padding: 16,
-    borderRadius: 12,
-    background: "rgba(255,255,255,0.04)",
-    maxWidth: 360,
-  }}
->
-  <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 6 }}>
-    Market size
-  </div>
-
-  <input
-    type="number"
-    value={marketSize}
-    onChange={(e) => setMarketSize(Number(e.target.value))}
-    style={{
-      width: "100%",
-      padding: "8px 10px",
-      borderRadius: 6,
-      border: "1px solid rgba(255,255,255,0.15)",
-      background: "#0b0f1a",
-      color: "#e6e8ef",
-      fontSize: 14,
-    }}
-  />
-
-  <div style={{ marginTop: 8, fontSize: 12, opacity: 0.7 }}>
-    Current value: <strong>{marketSize}</strong>
-  </div>
-</section>
- <div style={{ fontSize: 12, letterSpacing: 1.2, opacity: 0.7 }}>
+        <header className="mb-6">
+          <div className="text-xs tracking-[0.12em] opacity-70">
             STRATEGY SIMULATOR
           </div>
-          <h1 style={{ margin: "8px 0 0", fontSize: 32, lineHeight: 1.2 }}>
+          <h1 className="mt-2 text-3xl leading-tight">
             Decon Strategy Simulator
           </h1>
-          <p style={{ margin: "10px 0 0", opacity: 0.8, maxWidth: 700 }}>
+          <p className="mt-2 max-w-[700px] opacity-80">
             A lightweight sandbox for testing strategy inputs and seeing outcomes.
             (Design scaffold — no logic yet.)
           </p>
         </header>
 
         {/* Main layout */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "360px 1fr",
-            gap: 16,
-          }}
-        >
+        <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
           {/* Left: Settings */}
-          <section
-            style={{
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 14,
-              background: "rgba(255,255,255,0.03)",
-              padding: 16,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-              <h2 style={{ margin: 0, fontSize: 16 }}>Settings</h2>
-              <span style={{ fontSize: 12, opacity: 0.7 }}>(coming next)</span>
+          <section className="rounded-[14px] border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex items-baseline gap-2">
+              <h2 className="m-0 text-base">Settings</h2>
+              <span className="text-xs opacity-70">(coming next)</span>
             </div>
 
-            <div style={{ marginTop: 14, display: "grid", gap: 12 }}>
+            <div className="mt-4 space-y-3">
+              {/* First real input */}
+              <FieldNumber
+                label="Market size"
+                value={marketSize}
+                onChange={setMarketSize}
+                help={
+                  <>
+                    Current value: <strong>{marketSize}</strong>
+                  </>
+                }
+              />
+
+              {/* Placeholder cards */}
               <Card title="Market" subtitle="Size, growth, pricing assumptions" />
               <Card title="Costs" subtitle="COGS, overhead, distribution" />
               <Card title="Channels" subtitle="Direct, partners, key accounts" />
@@ -83,57 +53,31 @@ export default function Home() {
           </section>
 
           {/* Right: Output */}
-          <section
-            style={{
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 14,
-              background: "rgba(255,255,255,0.03)",
-              padding: 16,
-              minHeight: 420,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-              <h2 style={{ margin: 0, fontSize: 16 }}>Simulation output</h2>
-              <span style={{ fontSize: 12, opacity: 0.7 }}>(placeholder)</span>
+          <section className="min-h-[420px] rounded-[14px] border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex items-baseline gap-2">
+              <h2 className="m-0 text-base">Simulation output</h2>
+              <span className="text-xs opacity-70">(placeholder)</span>
             </div>
 
-            <div
-              style={{
-                marginTop: 14,
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 12,
-              }}
-            >
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Metric label="Revenue" value="—" />
               <Metric label="Gross margin" value="—" />
               <Metric label="Units" value="—" />
             </div>
 
-            <div
-              style={{
-                marginTop: 12,
-                borderRadius: 12,
-                border: "1px dashed rgba(255,255,255,0.18)",
-                padding: 16,
-                height: 280,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                opacity: 0.75,
-              }}
-            >
+            <div className="mt-3 flex h-[280px] items-center justify-center rounded-xl border border-dashed border-white/20 p-4 opacity-75">
               Chart / timeline area
             </div>
 
-            <div style={{ marginTop: 12, opacity: 0.7, fontSize: 12 }}>
-              Next: we’ll replace the placeholders with real settings + computed results.
+            <div className="mt-3 text-xs opacity-70">
+              Next: we’ll replace the placeholders with real settings + computed
+              results.
             </div>
           </section>
         </div>
 
         {/* Footer */}
-        <footer style={{ marginTop: 18, fontSize: 12, opacity: 0.6 }}>
+        <footer className="mt-4 text-xs opacity-60">
           Local dev scaffold · Next step: settings form + a first tiny calculation
         </footer>
       </div>
@@ -143,32 +87,52 @@ export default function Home() {
 
 function Card({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <div
-      style={{
-        border: "1px solid rgba(255,255,255,0.08)",
-        borderRadius: 12,
-        background: "rgba(0,0,0,0.15)",
-        padding: 12,
-      }}
-    >
-      <div style={{ fontSize: 14, fontWeight: 600 }}>{title}</div>
-      <div style={{ marginTop: 6, fontSize: 12, opacity: 0.75 }}>{subtitle}</div>
+    <div className="rounded-xl border border-white/10 bg-black/15 p-3">
+      <div className="text-sm font-semibold">{title}</div>
+      <div className="mt-1.5 text-xs opacity-75">{subtitle}</div>
     </div>
   );
 }
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div
-      style={{
-        border: "1px solid rgba(255,255,255,0.08)",
-        borderRadius: 12,
-        background: "rgba(0,0,0,0.15)",
-        padding: 12,
-      }}
-    >
-      <div style={{ fontSize: 12, opacity: 0.75 }}>{label}</div>
-      <div style={{ marginTop: 6, fontSize: 18, fontWeight: 700 }}>{value}</div>
+    <div className="rounded-xl border border-white/10 bg-black/15 p-3">
+      <div className="text-xs opacity-75">{label}</div>
+      <div className="mt-1.5 text-lg font-bold">{value}</div>
+    </div>
+  );
+}
+
+function FieldNumber({
+  label,
+  value,
+  onChange,
+  help,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  help?: React.ReactNode;
+}) {
+  const id = useId();
+
+  return (
+    <div className="rounded-xl bg-white/[0.04] p-4">
+      <label htmlFor={id} className="mb-1.5 block text-xs opacity-70">
+        {label}
+      </label>
+
+      <input
+        id={id}
+        type="number"
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="w-full rounded-md border border-white/15 bg-[#0b0f1a] px-2.5 py-2 text-sm text-[#e6e8ef] outline-none focus:border-white/30"
+      />
+
+      {help ? (
+        <div className="mt-2 text-xs opacity-70">{help}</div>
+      ) : null}
     </div>
   );
 }
